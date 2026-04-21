@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mapplify-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: node dist/main
+    envVars:
+      - key: MONGO_URI
+        sync: false   # You'll paste this from Atlas in Render dashboard
+      - key: FRONTEND_URL
+        sync: false   # You'll paste your Vercel URL here after frontend deploys
+      - key: NODE_ENV
+        value: production
